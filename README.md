@@ -1,2 +1,32 @@
 # ReturnLab
-Individual Assignment 2: Programming-based Security
+
+Nguyễn Minh Đức · S4205991
+
+ReturnLab is a local Python and SQLite demo of e-commerce returns. Customers can only access their own orders. Reviewers can approve each return once, even when requests arrive at the same time. All payments are simulated.
+
+## Quick start
+
+Use Python 3.12 or 3.14. The app and tests need no extra packages. From the project folder, run
+
+```sh
+python -B app.py
+```
+
+Open the local URL printed in the terminal. Each account has a one-time code that expires after 10 minutes. Use separate browser profiles for each role.
+
+1. Sign in as `linh`, select **Home**, open order **101** and request a return.
+2. Sign in as `reviewer`, select **Home** and open **101** under **Pending returns**. Review the reason and select **Issue one local credit**.
+3. Refresh Linh’s **Home** page to see **Credited**.
+
+Other customers are `minh`, `nhi` and `yen`. Press `Ctrl+C` to stop. Restarting resets all 24 sample orders.
+
+## Tests and payment recovery
+
+Run the test suite and the offline recovery simulation separately.
+
+```sh
+python -B -m unittest -v
+python -B -m returnlab.payments.settlement --trials 12
+```
+
+See the [OWASP Threat Dragon model](model/ReturnLab_Threat_Dragon.json) and [STRIDE risk register](model/register.csv) for the security analysis.

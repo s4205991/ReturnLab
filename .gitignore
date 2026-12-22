@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environments
+.venv/
+venv/
+ENV/
+
+# Local databases and screenshots
+*.sqlite
+*.db
+/customer.png
+/reviewer.png
