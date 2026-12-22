@@ -1,0 +1,117 @@
+{
+  "nodes": [
+    [
+      "U1",
+      "actor",
+      "Customer",
+      "browser"
+    ],
+    [
+      "U2",
+      "actor",
+      "Reviewer",
+      "browser"
+    ],
+    [
+      "P1",
+      "process",
+      "Session and request checks",
+      "app"
+    ],
+    [
+      "P2",
+      "process",
+      "Search and render",
+      "app"
+    ],
+    [
+      "P3",
+      "process",
+      "Request or approve",
+      "app"
+    ],
+    [
+      "D0",
+      "store",
+      "Sessions and login budget",
+      "app"
+    ],
+    [
+      "D1",
+      "store",
+      "Orders and credits",
+      "db"
+    ],
+    [
+      "D2",
+      "store",
+      "Audit events",
+      "db"
+    ]
+  ],
+  "flows": [
+    [
+      "F1",
+      "U1",
+      "P1",
+      "Customer HTTP",
+      "Request and response"
+    ],
+    [
+      "F2",
+      "U2",
+      "P1",
+      "Reviewer HTTP",
+      "Request and response"
+    ],
+    [
+      "F3",
+      "P1",
+      "D0",
+      "Session and budget",
+      "Token issue, lookup, revocation and cooldown"
+    ],
+    [
+      "F4",
+      "P1",
+      "P2",
+      "Scoped read",
+      "Validated read and returned page"
+    ],
+    [
+      "F5",
+      "P1",
+      "P3",
+      "Authorised action",
+      "Validated write and decision"
+    ],
+    [
+      "F6",
+      "P2",
+      "D1",
+      "Order query",
+      "Bound lookup and purchased item"
+    ],
+    [
+      "F7",
+      "P3",
+      "D1",
+      "Order transition",
+      "Eligibility, credit and result"
+    ],
+    [
+      "F8",
+      "P3",
+      "D2",
+      "Write outcome",
+      "Record the order action and outcome"
+    ],
+    [
+      "F9",
+      "P1",
+      "D2",
+      "Token denial",
+      "Record a denied form-token check"
+    ]
+  ]
+}
