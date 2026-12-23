@@ -12,13 +12,13 @@ Use Python 3.12 or 3.14. The app and tests need no extra packages. From the proj
 python -B app.py
 ```
 
-Open the local URL printed in the terminal. Each account has a one-time code that expires after 10 minutes. Use separate browser profiles for each role.
+Run the server once and keep the terminal open. Open the **same URL** in Chrome and Edge, or use a regular window and a private window. Two regular tabs in one profile share a login. Each account has a one-time code that expires after 10 minutes.
 
 1. Sign in as `linh`, select **Home**, open order **101** and request a return.
 2. Sign in as `reviewer`, select **Home** and open **101** under **Pending returns**. Review the reason and select **Issue one local credit**.
 3. Refresh Linh’s **Home** page to see **Credited**.
 
-Other customers are `minh`, `nhi` and `yen`. Press `Ctrl+C` to stop. Restarting resets all 24 sample orders.
+Other customers are `minh`, `nhi` and `yen`. Press `Ctrl+C` to stop. Each run creates a separate database with 24 sample orders and new codes. If the browser reports `ERR_CONNECTION_REFUSED`, check that the server is running and use the URL from the current terminal. The port can change on restart.
 
 ## Tests and payment recovery
 

@@ -34,7 +34,10 @@ def parse_request_data(env: dict, method: str, expected_origin: str) -> dict[str
         length = int(size)
         if length > MAX_BODY:
             raise Reject(413)
-        chunk = env["wsgi.input"].read(length)
+        try:
+            chunk = env["wsgi.input"].read(length)
+        except TimeoutError:
+            raise Reject(408) from None
         if len(chunk) != length:
             raise Reject(400)
         try:
